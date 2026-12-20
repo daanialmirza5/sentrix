@@ -1,5 +1,7 @@
 # SENTRIX
 
+[![CI](https://github.com/daanialmirza5/sentrix/actions/workflows/ci.yml/badge.svg)](https://github.com/daanialmirza5/sentrix/actions/workflows/ci.yml)
+
 **Valid token ≠ valid behavior.** IAM asks "is this identity allowed to do this?" SENTRIX asks "is this still you?"
 
 SENTRIX binds each AI agent to a signed Role Contract and is designed to score every tool call against it, then contain drift with a five-level Trust Ladder (D3COY 2026, Round 0).
