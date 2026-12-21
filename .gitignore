@@ -14,3 +14,7 @@ frontend/playwright-report/
 # Pitch decks contain team contact details; keep them out of the public repo
 *.pptx
 *_Hackathon_Final.pdf
+
+# Vercel CLI project link and pulled env (local only)
+.vercel/
+.env.local

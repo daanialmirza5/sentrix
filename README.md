@@ -18,6 +18,11 @@ SENTRIX binds each AI agent to a signed Role Contract and is designed to score e
 * **Console** (React 18, TypeScript, Vite 8, Tailwind 4, three.js): a 3D constellation of agents watched by the gateway (WebGL, with a 2D fallback and reduced-motion support), a live status bar, overview with recent activity, agents, contracts (verify / diff / export / compile), change requests (confirmation dialog and toasts), and an audit log with expandable hash links, **Credentials** (list and revoke task tokens, with cascade), **Signal Lab** (what-if scoring of an action with the real engines; nothing executes), **Drift** (measured CUSUM chart), and agent registration. It is responsive down to 390 px.
 * **Dependencies**: `pip-audit` and `npm audit` both report 0 known vulnerabilities (last run).
 
+## Live demo
+**[sentrix-console.vercel.app](https://sentrix-console.vercel.app)**: sign in as `priya` with the password `sentrix-demo`. API docs are at [/docs](https://sentrix-console.vercel.app/docs).
+
+The console is served as static files and the API runs as one Python function on Vercel (`vercel.json`, `api/index.py`, `api/requirements.txt`). The MiniLM ONNX model is downloaded on a cold start, and `/v1/health` reports whether it loaded (`minilm-onnx`) or fell back. The database, signing keys and audit chain live in the function's `/tmp`, so the hosted demo resets to the synthetic fleet whenever a new instance starts. Background work runs inline (`SENTRIX_ASYNC_MODE=inline`). The production environment sets `SENTRIX_OPERATOR_JWT_SECRET`, so sign-in tokens stay valid across instances.
+
 ## Run it for judging (one process, one URL)
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\setup.ps1     # first time only
